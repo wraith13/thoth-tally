@@ -1,0 +1,7 @@
+{
+    "applicationTitle": "ThothTally",
+    "repositoryUrl": "https://github.com/wraith13/thoth-tally/",
+    "canonicalUrl": "https://wraith13.github.io/thoth-tally/",
+    "description": "Secret sharing and secret splitting web app that supports plain text and files",
+    "noscriptMessage": "JavaScript is disabled. Please enable JavaScript."
+}
