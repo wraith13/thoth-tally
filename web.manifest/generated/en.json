@@ -1,0 +1,20 @@
+{
+    "$schema": "https://json.schemastore.org/web-manifest-combined.json",
+    "name": "Thoth Tally",
+    "short_name": "Thoth Tally",
+    "start_url": "https://wraith13.github.io/thoth-tally/",
+    "display": "standalone",
+    "background_color": "#000229",
+    "theme_color": "#000229",
+    "description": "Secret sharing web app that supports plain text and files",
+    "icons": [{
+        "src": "https://wraith13.github.io/thoth-tally/image/appicon.png",
+        "sizes": "1024x1024",
+        "type": "image/png"
+    }],
+    "lang": "en",
+    "prefer_related_applications": false,
+    "related_applications": [],
+    "scope": "https://wraith13.github.io/thoth-tally/",
+    "offline_access": true
+}

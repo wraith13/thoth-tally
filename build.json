@@ -28,8 +28,18 @@
                 "__LICENSE__": {
                     "path": "./LICENSE_1_0.txt"
                 },
-                "__THEME_COLOR__": "black"
+                "__THEME_COLOR__": "#000229"
             }
+        },
+        "locale script": {
+            "processes": [
+                "npm run-script \"build locale script\""
+            ]
+        },
+        "locale": {
+            "processes": [
+                "npm run-script \"build locale\""
+            ]
         },
         "html": {
             "template": {
@@ -66,6 +76,53 @@
                 },
                 "__EVIL_COMMONJS_CONFIG__": {
                     "path": "./resource/evil-commonjs.config.json"
+                },
+                "__THOTH_TALLY_ICON__": {
+                    "path": "./image/thoth-tally.1024.svg",
+                    "replace": {
+                        "match": "<svg ",
+                        "text": "<svg role=\"presentation\" aria-hidden=\"true\" "
+                    }
+                }
+            }
+        },
+        "web.manifest": {
+            "meta": {
+                "template": {
+                    "path": "./web.manifest/template.json"
+                },
+                "output": {
+                    "path": "./web.manifest/generated/__LOCALE__.json"
+                },
+                "parameters": {
+                    "__DESCRIPTION__": {
+                        "json": "./resource/lang/__LOCALE__.json",
+                        "value": "description"
+                    },
+                    "__LANG__": "__LOCALE__",
+                    "__BACKGROUND_COLOR__": "#000229"
+                }
+            },
+            "parameters": {
+                "json": "./locale/generated/manifest.langs.json"
+            }
+        },
+        "service-worker": {
+            "template": {
+                "path": "./sw.js.template"
+            },
+            "output": {
+                "path": "./sw.js"
+            },
+            "parameters": {
+                "__BUILD_TIMESTAMP_YYYYMMDDHHMMSS__": {
+                    "call": "timestamp_yyyymmddhhmmss"
+                },
+                "__REGULAR_ASSETS__": {
+                    "path": "./resource/regular-assets.json"
+                },
+                "__WEB_MANIFEST_ASSETS__": {
+                    "path": "./locale/generated/web-manifest-assets.json"
                 }
             }
         },
@@ -77,7 +134,19 @@
         "all": {
             "steps": [
                 {
+                    "references": "locale script"
+                },
+                {
+                    "references": "locale"
+                },
+                {
                     "references": "script"
+                },
+                {
+                    "references": "web.manifest"
+                },
+                {
+                    "references": "service-worker"
                 },
                 {
                     "references": "html"

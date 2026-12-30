@@ -1,0 +1,46 @@
+{
+    "compilerOptions": {
+        "ignoreDeprecations": "6.0",
+        "module": "CommonJS",
+        "declaration": false,
+        "target": "es2015",
+        "lib": [
+            "es6",
+            "dom",
+            "scripthost"
+        ],
+        "types": [
+            "node"
+        ],
+        "strict": true,
+        "noImplicitAny": true,
+        "strictNullChecks": true,
+        "noFallthroughCasesInSwitch": true,
+        "noImplicitReturns": true,
+        "noImplicitThis": true,
+        "noUnusedLocals": true,
+        "noUnusedParameters": true,
+        "emitDecoratorMetadata": true,
+        "experimentalDecorators": true,
+        "forceConsistentCasingInFileNames": true,
+        "traceResolution": false,
+        "listFiles": false,
+        "stripInternal": true,
+        "skipDefaultLibCheck": true,
+        "skipLibCheck": false,
+        "pretty": false,
+        "noEmitOnError": true,
+        "resolveJsonModule": true,
+        "esModuleInterop": true,
+        "paths": {
+            "./resource/*": [ "../resource/*" ],
+            "./locale/*": [ "../locale/*" ]
+        },
+        "sourceMap": true
+    },
+    "files": [
+        "index.ts"
+    ],
+    "exclude": [
+    ]
+}

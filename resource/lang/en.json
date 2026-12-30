@@ -1,0 +1,9 @@
+{
+    "lang-label": "English",
+    "lang-direction": "ltr",
+    "lang-colon-suffix": ":",
+    "description": "Secret sharing web app that supports plain text and files",
+    "Auto": "Auto",
+    "language": "Language",
+    "noscript-message": "JavaScript is disabled. Please enable JavaScript."
+}

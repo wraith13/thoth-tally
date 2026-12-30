@@ -1,0 +1,9 @@
+{
+    "lang-label": "日本語",
+    "lang-direction": "ltr",
+    "lang-colon-suffix": ":",
+    "description": "プレーンテキストとファイルに対応した秘密分散 Web アプリ",
+    "Auto": "自動",
+    "language": "言語",
+    "noscript-message": "JavaScript が無効になっています。JavaScript を有効にしてください。"
+}

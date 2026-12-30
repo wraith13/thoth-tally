@@ -2,8 +2,8 @@
     "$schema": "https://json.schemastore.org/tsconfig",
     "compilerOptions": {
         "ignoreDeprecations": "6.0",
-        "module": "amd",
-        "moduleResolution": "node",
+        // "module": "amd",
+        // "moduleResolution": "node",
         "strict": true,
         "declaration": true,
         "target": "es2015",
@@ -30,9 +30,9 @@
         "pretty": false,
         "noEmitOnError": true,
         "esModuleInterop": true,
-        "resolveJsonModule": true,
+        // "resolveJsonModule": true,
         "rootDir": "../",
-        "outFile": "index.js",
+        // "outFile": "index.js",
         "paths": {
             "@resource/*": [ "../resource/*" ]
         }
