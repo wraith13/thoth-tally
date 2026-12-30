@@ -52,7 +52,11 @@ __STYLE__ DUMMY { color: initial; }
     </div>
 </noscript>
 <h1>__THOTH_TALLY_ICON__<span>__APPLICATION_TITLE__</span></h1>
-🚧 UNDERCONSTRUCTION
+<span style="display:block;text-align:center;background-color:#FF000088;padding:0.5rem;width:100%;">🚧 UNDERCONSTRUCTION</span>
+<div id="step1" class="section">
+<textarea id="first-text"></textarea>
+<input type="file" />
+</div>
 <script type="text/javascript">
 const build = {
     at: "__BUILD_TIMESTAMP__",
