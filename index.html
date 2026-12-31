@@ -2,7 +2,7 @@
 <!--
     This file is genereted by build.js. このファイルは build.js によって生成されました。
     build options: ../build.json all
-    build at: Thu Dec 31 2026 11:14:54 GMT+0900 (日本標準時)
+    build at: Fri Jan 01 2027 04:53:21 GMT+0900 (日本標準時)
     repository: https://github.com/wraith13/thoth-tally/
 -->
 <!-- license:
@@ -40,7 +40,7 @@ DEALINGS IN THE SOFTWARE.
 <meta name="theme-color" content="#000229">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="description" lang="ja" content="Secret sharing and secret splitting web app that supports plain text and files">
-<!-- link id="manifest" rel="manifest" href="web.manifest/generated/en.json" /-->
+<link id="manifest" rel="manifest" href="web.manifest/generated/en.json" />
 <meta name="apple-mobile-web-app-title" content="Thoth Tally">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -64,6 +64,126 @@ DEALINGS IN THE SOFTWARE.
 <style>
 *
 {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    font-size: 1rem;
+}
+a
+{
+    color: #FFFFFF;
+}
+textarea
+{
+    display: block;
+    width: calc(100vw - 2rem);
+    max-width: calc(970px - 2rem);
+    min-width: calc(65vw - 2rem);
+    height: 5rem;
+    background: #FFFFFF22;
+    color: #FFFFFF;
+}
+button
+{
+    cursor: pointer;
+    border-style: solid;
+    border-width: 1px;
+    border-radius: 0.6rem;
+    padding: 0.25rem 1rem;
+}
+button.default-button
+{
+    background-color: #FFFFFFCC;
+    color: #000000;
+    border-color: #FFFFFFCC;
+}
+button.default-button:hover
+{
+    background-color: #FFFFFFEE;
+}
+button:not(.default-button)
+{
+    background-color: #00000044;
+    color: #FFFFFFCC;
+    border-color: #FFFFFF44;
+}
+button:not(.default-button):hover
+{
+    background-color: #000000EE;
+    border-color: #FFFFFF88;
+}
+label.property
+{
+    display: block;
+    display: flex;
+    flex-direction: row;
+    justify-content: start;
+    align-items: center;
+    width: 100%;
+}
+label.property.radio-button-group
+{
+    max-width: 27rem;
+}
+label.radio-button-group label
+{
+    cursor: pointer;
+    position: relative;
+    display: inline-flex;
+    align-items: stretch;
+    justify-content: center;
+    gap: 0.5rem;
+}
+label.radio-button-group label input[type="radio"]
+{
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0px;
+    border: 0;
+    clip: rect(0 0 0 0);
+    overflow: hidden;
+}
+label.radio-button-group span[data-lang-key="lang-colon-suffix"]
+{
+    flex-grow: 100;
+}
+label.radio-button-group span + label
+{
+    margin-inline-start: 0.5rem;
+}
+label.radio-button-group label + label
+{
+    margin-inline-start: 1px;
+}
+label.radio-button-group label:has(input[type="radio"])
+{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 1px solid #FFFFFF44;
+    border-radius: 0.25rem;
+}
+label.radio-button-group label:has(input[type="radio"]:checked)
+{
+    background-color: #FFFFFF44;
+    border-color: #FFFFFFCC;
+    color: #FFFFFF;
+}
+label.radio-button-group label:hover:not(:has(input[type="radio"]:checked))
+{
+    background-color: #FFFFFF22;
+}
+label.radio-button-group label:has(input[type="radio"]:focus-visible)
+{
+    outline: 2px solid #FFFFFF44;
+    outline-offset: 2px;
+}
+ DUMMY { color: initial; }
+*
+{
     box-sizing: border-box;
 }
 html, body
@@ -74,7 +194,6 @@ html, body
     max-height: 100dvh;
     margin: 0px;
     padding: 0px;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
 }
 html
 {
@@ -159,7 +278,11 @@ h1 span
 }
 .section
 {
-    display: block;
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    align-items: start;
+    gap: 0.5rem;
     padding-top: 0.25rem;
     padding-right: 1rem;
     padding-bottom: 0.25rem;
@@ -167,15 +290,45 @@ h1 span
     max-width: 970px;
     min-width: 65vw;
 }
-textarea
+input[type="file"]
 {
-    display: block;
-    width: calc(100vw - 2rem);
+    display: none;
+}
+#primary-input
+{
+    position: relative;
+}
+#primary-input textarea
+{
+    height: 10rem;
+}
+#primary-input button
+{
+    position: absolute;
+    right: 0.5rem;
+    bottom: 0.5rem;
+}
+#option
+{
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    align-items: start;
+    gap: 0.5rem;
     max-width: calc(970px - 2rem);
     min-width: calc(65vw - 2rem);
-    height: 5rem;
-    background: #FFFFFF22;
-    color: #FFFFFF;
+}
+#reset-button
+{
+    position: absolute;
+    left: 0.5rem;
+    bottom: 0.5rem;
+}
+#repository-link
+{
+    position: absolute;
+    right: 0.5rem;
+    bottom: 0.5rem;
 }
  DUMMY { color: initial; }
 </style>
@@ -203,48 +356,47 @@ textarea
     </defs>
 </svg>
 <span>Thoth Tally</span></h1>
-<div id="about-this" class="section"><span data-lang-key="about-this"><span></div>
-<div id="step1" class="section">
+<div id="about-this" class="section"><span data-lang-key="about-this"></span></div>
+<form id="step1" class="section">
     <div id="primary-input">
         <textarea id="first-text" data-placeholder-lang-key="primary-input-placeholder"></textarea>
-        <input type="file" />
+        <button id="first-file-button" class="default-button"><span data-lang-key="Select File"></span></button>
+        <input id="first-file" type="file" aria-hidden="true" tabindex="-1" multiple />
     </div>
     <div id="option">
-        <label>
-            <span>分散する数<span><span data-lang-key="lang-colon-suffix">:<span>
-            <select id="shares">
-                <option>2</option>
-                <option>3</option>
-                <option>4</option>
-                <option>5</option>
-                <option>6</option>
-                <option>7</option>
-                <option>8</option>
-                <option>9</option>
-                <option>10</option>
-            </select>
+        <label class="property radio-button-group">
+            <span>復元に必要な数</span><span data-lang-key="lang-colon-suffix">:</span>
+            <label><input type="radio" name="threshold" value="2" checked /><span>2</span></label>
+            <label><input type="radio" name="threshold" value="3" /><span>3</span></label>
+            <label><input type="radio" name="threshold" value="4" /><span>4</span></label>
+            <label><input type="radio" name="threshold" value="5" /><span>5</span></label>
+            <label><input type="radio" name="threshold" value="6" /><span>6</span></label>
+            <label><input type="radio" name="threshold" value="7" /><span>7</span></label>
+            <label><input type="radio" name="threshold" value="8" /><span>8</span></label>
+            <label><input type="radio" name="threshold" value="9" /><span>9</span></label>
+            <label><input type="radio" name="threshold" value="10" /><span>10</span></label>
         </label>
-        <label>
-            <span>復元に必要な数<span><span data-lang-key="lang-colon-suffix">:<span>
-            <select id="threshold">
-                <option>2</option>
-                <option>3</option>
-                <option>4</option>
-                <option>5</option>
-                <option>6</option>
-                <option>7</option>
-                <option>8</option>
-                <option>9</option>
-                <option>10</option>
-            </select>
+        <label class="property radio-button-group">
+            <span>分散する数</span><span data-lang-key="lang-colon-suffix">:</span>
+            <label><input type="radio" name="shares" value="2" checked /><span>2</span></label>
+            <label><input type="radio" name="shares" value="3" /><span>3</span></label>
+            <label><input type="radio" name="shares" value="4" /><span>4</span></label>
+            <label><input type="radio" name="shares" value="5" /><span>5</span></label>
+            <label><input type="radio" name="shares" value="6" /><span>6</span></label>
+            <label><input type="radio" name="shares" value="7" /><span>7</span></label>
+            <label><input type="radio" name="shares" value="8" /><span>8</span></label>
+            <label><input type="radio" name="shares" value="9" /><span>9</span></label>
+            <label><input type="radio" name="shares" value="10" /><span>10</span></label>
         </label>
-        <button>分散する</button>
+        <button class="default-button">分散する</button>
     </div>
-</div>
+</form>
+<button id="reset-button"><span data-lang-key="Reset"></span></button>
+<a id="repository-link" href="https://github.com/wraith13/thoth-tally/" target="_blank">Repository</a>
 <script type="text/javascript">
 const build = {
-    at: "Thu Dec 31 2026 11:14:54 GMT+0900 (日本標準時)",
-    tick: 1798683294373
+    at: "Fri Jan 01 2027 04:53:21 GMT+0900 (日本標準時)",
+    tick: 1798746801488
 };
 const evilCommonjsConfig = {
     "log": {
@@ -626,7 +778,9 @@ exports.localeMaster = {
         "language": "Language",
         "noscript-message": "JavaScript is disabled. Please enable JavaScript.",
         "about-this": "This web app is a tool for securely sharing sensitive information such as passwords and keys. It performs transformations and distributions that cannot be reverted to the original information individually, and then recovers them. By sending the distributed information through separate channels, the risk of information leakage is greatly reduced.",
-        "primary-input-placeholder": "Enter the text or file you want to share or recover."
+        "primary-input-placeholder": "Enter the text or file you want to share or recover.",
+        "Select File": "Select File",
+        "Reset": "Reset"
     },
     "ja": {
         "lang-label": "日本語",
@@ -637,7 +791,9 @@ exports.localeMaster = {
         "language": "言語",
         "noscript-message": "JavaScript が無効になっています。JavaScript を有効にしてください。",
         "about-this": "このWebアプリはパスワードや鍵情報など秘匿性の高い情報を受け渡しする時により安全に共有する為のツールで、一つ一つでは元の情報に復元できない変換・分散とその復元を行います。分散された情報を個別の経路で送信することで安全に情報を共有できます。",
-        "primary-input-placeholder": "分散あるいは復元したいテキスト・ファイルを入力してください。"
+        "primary-input-placeholder": "分散あるいは復元したいテキスト・ファイルを入力してください。",
+        "Select File": "ファイルを選択",
+        "Reset": "リセット"
     }
 };
 //# sourceMappingURL=locale/generated/master.js.map
@@ -747,6 +903,14 @@ const update = () => {
             element.textContent = (0, exports.map)(key);
         }
     });
+    // document.querySelectorAll("*[data-aria-lang-key]").forEach((element) =>
+    // {
+    //     const key = element.getAttribute("data-aria-lang-key");
+    //     if (key)
+    //     {
+    //         element.setAttribute("aria-label", map(key as Label));
+    //     }
+    // });
     document.querySelectorAll("input[data-placeholder-lang-key], textarea[data-placeholder-lang-key]").forEach((element) => {
         const key = element.getAttribute("data-placeholder-lang-key");
         if (key) {
@@ -756,6 +920,18 @@ const update = () => {
 };
 exports.update = update;
 //# sourceMappingURL=script/locale.js.map
+});
+define("./ui", [], function(require, exports, module) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.initialize = exports.firstFileInput = exports.firstFileButton = exports.firstText = void 0;
+exports.firstText = document.querySelector("#first-text");
+exports.firstFileButton = document.querySelector("#first-file-button");
+exports.firstFileInput = document.querySelector("#first-file");
+const initialize = () => {
+};
+exports.initialize = initialize;
+//# sourceMappingURL=script/ui.js.map
 });
 define("./index", [], function(require, exports, module) {
 "use strict";
@@ -799,7 +975,7 @@ var _a;
 Object.defineProperty(exports, "__esModule", { value: true });
 const localeMaster = __importStar(require("@locale-master"));
 const Locale = __importStar(require("./locale"));
-// import * as UI from "./ui";
+const UI = __importStar(require("./ui"));
 // import * as Command from "./command";
 // import * as Event from "./event";
 const config_json_1 = __importDefault(require("@resource/config.json"));
@@ -807,7 +983,7 @@ console.log("🚀 Thoth Tally build script");
 const app = {
     localeMaster,
     Locale,
-    // UI,
+    UI,
     // Command,
     // Event,
     config: config_json_1.default,
@@ -816,7 +992,7 @@ window.app = {};
 for (const key of Object.keys(app)) {
     window.app[key] = app[key];
 }
-// UI.initialize();
+UI.initialize();
 // Command.initialize();
 // Event.initialize();
 Locale.setLocale("Auto", (_a = new URLSearchParams(window.location.search).get("lang")) !== null && _a !== void 0 ? _a : undefined);

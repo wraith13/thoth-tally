@@ -17,7 +17,7 @@ __LICENSE__-->
 <meta name="theme-color" content="__THEME_COLOR__">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="description" lang="ja" content="__DESCRIPTION__">
-<!-- link id="manifest" rel="manifest" href="web.manifest/generated/en.json" /-->
+<link id="manifest" rel="manifest" href="web.manifest/generated/en.json" />
 <meta name="apple-mobile-web-app-title" content="__APPLICATION_TITLE__">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -39,6 +39,7 @@ __LICENSE__-->
 <meta property="og:locale" content="en_US" />
 <link rel="image_src" href="https://wraith13.github.io/thoth-tally/image/twitter-card.png" />
 <style>
+__TRAIT_STYLE__ DUMMY { color: initial; }
 __STYLE__ DUMMY { color: initial; }
 </style>
 </head>
@@ -53,44 +54,43 @@ __STYLE__ DUMMY { color: initial; }
 </noscript>
 <span style="display:block;text-align:center;background-color:#FF000088;padding:0.5rem;width:100%;">🚧 UNDERCONSTRUCTION</span>
 <h1>__THOTH_TALLY_ICON__<span>__APPLICATION_TITLE__</span></h1>
-<div id="about-this" class="section"><span data-lang-key="about-this"><span></div>
-<div id="step1" class="section">
+<div id="about-this" class="section"><span data-lang-key="about-this"></span></div>
+<form id="step1" class="section">
     <div id="primary-input">
         <textarea id="first-text" data-placeholder-lang-key="primary-input-placeholder"></textarea>
-        <input type="file" />
+        <button id="first-file-button" class="default-button"><span data-lang-key="Select File"></span></button>
+        <input id="first-file" type="file" aria-hidden="true" tabindex="-1" multiple />
     </div>
     <div id="option">
-        <label>
-            <span>分散する数<span><span data-lang-key="lang-colon-suffix">:<span>
-            <select id="shares">
-                <option>2</option>
-                <option>3</option>
-                <option>4</option>
-                <option>5</option>
-                <option>6</option>
-                <option>7</option>
-                <option>8</option>
-                <option>9</option>
-                <option>10</option>
-            </select>
+        <label class="property radio-button-group">
+            <span>復元に必要な数</span><span data-lang-key="lang-colon-suffix">:</span>
+            <label><input type="radio" name="threshold" value="2" checked /><span>2</span></label>
+            <label><input type="radio" name="threshold" value="3" /><span>3</span></label>
+            <label><input type="radio" name="threshold" value="4" /><span>4</span></label>
+            <label><input type="radio" name="threshold" value="5" /><span>5</span></label>
+            <label><input type="radio" name="threshold" value="6" /><span>6</span></label>
+            <label><input type="radio" name="threshold" value="7" /><span>7</span></label>
+            <label><input type="radio" name="threshold" value="8" /><span>8</span></label>
+            <label><input type="radio" name="threshold" value="9" /><span>9</span></label>
+            <label><input type="radio" name="threshold" value="10" /><span>10</span></label>
         </label>
-        <label>
-            <span>復元に必要な数<span><span data-lang-key="lang-colon-suffix">:<span>
-            <select id="threshold">
-                <option>2</option>
-                <option>3</option>
-                <option>4</option>
-                <option>5</option>
-                <option>6</option>
-                <option>7</option>
-                <option>8</option>
-                <option>9</option>
-                <option>10</option>
-            </select>
+        <label class="property radio-button-group">
+            <span>分散する数</span><span data-lang-key="lang-colon-suffix">:</span>
+            <label><input type="radio" name="shares" value="2" checked /><span>2</span></label>
+            <label><input type="radio" name="shares" value="3" /><span>3</span></label>
+            <label><input type="radio" name="shares" value="4" /><span>4</span></label>
+            <label><input type="radio" name="shares" value="5" /><span>5</span></label>
+            <label><input type="radio" name="shares" value="6" /><span>6</span></label>
+            <label><input type="radio" name="shares" value="7" /><span>7</span></label>
+            <label><input type="radio" name="shares" value="8" /><span>8</span></label>
+            <label><input type="radio" name="shares" value="9" /><span>9</span></label>
+            <label><input type="radio" name="shares" value="10" /><span>10</span></label>
         </label>
-        <button>分散する</button>
+        <button class="default-button">分散する</button>
     </div>
-</div>
+</form>
+<button id="reset-button"><span data-lang-key="Reset"></span></button>
+<a id="repository-link" href="__REPOSITORY_URL__" target="_blank">Repository</a>
 <script type="text/javascript">
 const build = {
     at: "__BUILD_TIMESTAMP__",
@@ -104,6 +104,9 @@ __LOCALE_MASTER__
 });
 define("./locale", [], function(require, exports, module) {
 __LOCALE_SCRIPT__
+});
+define("./ui", [], function(require, exports, module) {
+__UI_SCRIPT__
 });
 define("./index", [], function(require, exports, module) {
 __SCRIPT__

@@ -9,6 +9,8 @@ export declare const master: {
         "noscript-message": string;
         "about-this": string;
         "primary-input-placeholder": string;
+        "Select File": string;
+        Reset: string;
     };
     ja: {
         "lang-label": string;
@@ -20,6 +22,8 @@ export declare const master: {
         "noscript-message": string;
         "about-this": string;
         "primary-input-placeholder": string;
+        "Select File": string;
+        Reset: string;
     };
 };
 export type LanguageTable = string | ({

@@ -64,8 +64,11 @@
                         "text": "sourceMappingURL=evil-commonjs/index.js.map"
                     }
                 },
+                "__TRAIT_STYLE__": {
+                    "path": "./style/trait.css"
+                },
                 "__STYLE__": {
-                    "path": "./index.css"
+                    "path": "./style/index.css"
                 },
                 "__CONFIG__": {
                     "path": "./resource/config.json"
@@ -89,6 +92,13 @@
                     "replace": {
                         "match": "sourceMappingURL=locale.js.map",
                         "text": "sourceMappingURL=script/locale.js.map"
+                    }
+                },
+                "__UI_SCRIPT__": {
+                    "path": "./script/ui.js",
+                    "replace": {
+                        "match": "sourceMappingURL=ui.js.map",
+                        "text": "sourceMappingURL=script/ui.js.map"
                     }
                 },
                 "__EVIL_COMMONJS_CONFIG__": {

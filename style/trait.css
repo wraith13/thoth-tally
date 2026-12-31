@@ -1,0 +1,119 @@
+*
+{
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    font-size: 1rem;
+}
+a
+{
+    color: #FFFFFF;
+}
+textarea
+{
+    display: block;
+    width: calc(100vw - 2rem);
+    max-width: calc(970px - 2rem);
+    min-width: calc(65vw - 2rem);
+    height: 5rem;
+    background: #FFFFFF22;
+    color: #FFFFFF;
+}
+button
+{
+    cursor: pointer;
+    border-style: solid;
+    border-width: 1px;
+    border-radius: 0.6rem;
+    padding: 0.25rem 1rem;
+}
+button.default-button
+{
+    background-color: #FFFFFFCC;
+    color: #000000;
+    border-color: #FFFFFFCC;
+}
+button.default-button:hover
+{
+    background-color: #FFFFFFEE;
+}
+button:not(.default-button)
+{
+    background-color: #00000044;
+    color: #FFFFFFCC;
+    border-color: #FFFFFF44;
+}
+button:not(.default-button):hover
+{
+    background-color: #000000EE;
+    border-color: #FFFFFF88;
+}
+label.property
+{
+    display: block;
+    display: flex;
+    flex-direction: row;
+    justify-content: start;
+    align-items: center;
+    width: 100%;
+}
+label.property.radio-button-group
+{
+    max-width: 27rem;
+}
+label.radio-button-group label
+{
+    cursor: pointer;
+    position: relative;
+    display: inline-flex;
+    align-items: stretch;
+    justify-content: center;
+    gap: 0.5rem;
+}
+label.radio-button-group label input[type="radio"]
+{
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0px;
+    border: 0;
+    clip: rect(0 0 0 0);
+    overflow: hidden;
+}
+label.radio-button-group span[data-lang-key="lang-colon-suffix"]
+{
+    flex-grow: 100;
+}
+label.radio-button-group span + label
+{
+    margin-inline-start: 0.5rem;
+}
+label.radio-button-group label + label
+{
+    margin-inline-start: 1px;
+}
+label.radio-button-group label:has(input[type="radio"])
+{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 1px solid #FFFFFF44;
+    border-radius: 0.25rem;
+}
+label.radio-button-group label:has(input[type="radio"]:checked)
+{
+    background-color: #FFFFFF44;
+    border-color: #FFFFFFCC;
+    color: #FFFFFF;
+}
+label.radio-button-group label:hover:not(:has(input[type="radio"]:checked))
+{
+    background-color: #FFFFFF22;
+}
+label.radio-button-group label:has(input[type="radio"]:focus-visible)
+{
+    outline: 2px solid #FFFFFF44;
+    outline-offset: 2px;
+}

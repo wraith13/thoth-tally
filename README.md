@@ -1,6 +1,6 @@
 # Thoth Tally
 
-Secret sharing web app that supports plain text and files
+This web app is a tool for securely sharing sensitive information such as passwords and keys. It performs transformations and distributions that cannot be reverted to the original information individually, and then recovers them. By sending the distributed information through separate channels, the risk of information leakage is greatly reduced.
 
 ## ▶️ Live Site
 

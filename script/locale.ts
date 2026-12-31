@@ -79,6 +79,14 @@ export const update = () =>
             element.textContent = map(key as Label);
         }
     });
+    // document.querySelectorAll("*[data-aria-lang-key]").forEach((element) =>
+    // {
+    //     const key = element.getAttribute("data-aria-lang-key");
+    //     if (key)
+    //     {
+    //         element.setAttribute("aria-label", map(key as Label));
+    //     }
+    // });
     document.querySelectorAll("input[data-placeholder-lang-key], textarea[data-placeholder-lang-key]").forEach((element) =>
     {
         const key = element.getAttribute("data-placeholder-lang-key");

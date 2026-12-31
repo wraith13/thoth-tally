@@ -9,6 +9,8 @@ export declare const localeMaster: {
         "noscript-message": string;
         "about-this": string;
         "primary-input-placeholder": string;
+        "Select File": string;
+        Reset: string;
     };
     ja: {
         "lang-label": string;
@@ -20,5 +22,7 @@ export declare const localeMaster: {
         "noscript-message": string;
         "about-this": string;
         "primary-input-placeholder": string;
+        "Select File": string;
+        Reset: string;
     };
 };

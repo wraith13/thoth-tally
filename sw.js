@@ -1,4 +1,4 @@
-const CACHE_NAME = "web-media-player-20261231111454";
+const CACHE_NAME = "web-media-player-20270101045321";
 const REGULAR_ASSETS = // embeded from ./resouce/regular-assets.json
 [
     "./",

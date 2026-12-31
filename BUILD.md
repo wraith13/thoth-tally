@@ -84,7 +84,7 @@ graph TB;
     bwm([build web.manifest])-->wmj[[./web.manifest/generated/*.json]];
     ./resource/*.json-->bh([build html]);
     lh[[./locale/generated/*.html]]-->bh([build html]);
-    css[./index.css]-->bh([build html]);
+    css[./style/*.css]-->bh([build html]);
     sj[[./script/index.js]]-->bh([build html]);
     ./image/*.svg-->bh([build html]);
     ./index.html.template-->bh([build html]);

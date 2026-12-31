@@ -18,7 +18,7 @@
 ## Source files
 
 - [`./script/*.ts`](./script/) — TypeScript source files
-- [`./index.css`](./index.css) — CSS source files
+- [`./style/*.css`](./style/) — CSS source files
 - [`./resource/*.json`](./resource/) — JSON configuration
 - [`./resource/lang/*.json`](./resource/lang/) — JSON language resources
 - [`./image/*.*`](./image/) — Source images and icons
