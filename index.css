@@ -1,10 +1,13 @@
+*
+{
+    box-sizing: border-box;
+}
 html, body
 {
     min-height: 100vh;
     min-height: 100dvh;
     max-height: 100vh;
     max-height: 100dvh;
-    box-sizing: border-box;
     margin: 0px;
     padding: 0px;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
@@ -48,8 +51,6 @@ h1 svg
 {
     width: 4.5rem;
     height: 4.5rem;
-    margin-left: 1.0rem;
-    margin-right: 1.0rem;
 }
 h1 span
 {
@@ -62,8 +63,6 @@ h1 span
     {
         max-width: 18vh;
         max-height: 18vh;
-        margin-left: 4vh;
-        margin-right: 4vh;
     }
     h1 span
     {
@@ -76,8 +75,6 @@ h1 span
     {
         max-width: 18vh;
         max-height: 18vh;
-        margin-left: 4vh;
-        margin-right: 4vh;
     }
     h1 span
     {
@@ -90,23 +87,29 @@ h1 span
     {
         max-width: 2.0rem;
         max-height: 2.0rem;
-        margin-left: 0.444rem;
-        margin-right: 0.444rem;
     }
     h1 span
     {
         font-size: 1.5rem;
     }
 }
+.section
+{
+    display: block;
+    padding-top: 0.25rem;
+    padding-right: 1rem;
+    padding-bottom: 0.25rem;
+    padding-left: 1rem;
+    max-width: 970px;
+    min-width: 65vw;
+}
 textarea
 {
     display: block;
-    margin-top: 0.5rem;
-    margin-right: 1rem;
-    margin-bottom: 0.5rem;
-    margin-left: 1rem;
     width: calc(100vw - 2rem);
+    max-width: calc(970px - 2rem);
+    min-width: calc(65vw - 2rem);
     height: 5rem;
-    max-width: 970px;
-    min-width: 65vw;
+    background: #FFFFFF22;
+    color: #FFFFFF;
 }

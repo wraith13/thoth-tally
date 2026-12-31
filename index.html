@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <!--
     This file is genereted by build.js. このファイルは build.js によって生成されました。
-    build options: ../build.json html
-    build at: Wed Dec 30 2026 16:49:39 GMT+0900 (日本標準時)
+    build options: ../build.json all
+    build at: Thu Dec 31 2026 11:14:54 GMT+0900 (日本標準時)
     repository: https://github.com/wraith13/thoth-tally/
 -->
 <!-- license:
@@ -40,7 +40,7 @@ DEALINGS IN THE SOFTWARE.
 <meta name="theme-color" content="#000229">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="description" lang="ja" content="Secret sharing and secret splitting web app that supports plain text and files">
-<link id="manifest" rel="manifest" href="web.manifest/generated/en.json" />
+<!-- link id="manifest" rel="manifest" href="web.manifest/generated/en.json" /-->
 <meta name="apple-mobile-web-app-title" content="Thoth Tally">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -62,13 +62,16 @@ DEALINGS IN THE SOFTWARE.
 <meta property="og:locale" content="en_US" />
 <link rel="image_src" href="https://wraith13.github.io/thoth-tally/image/twitter-card.png" />
 <style>
+*
+{
+    box-sizing: border-box;
+}
 html, body
 {
     min-height: 100vh;
     min-height: 100dvh;
     max-height: 100vh;
     max-height: 100dvh;
-    box-sizing: border-box;
     margin: 0px;
     padding: 0px;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
@@ -112,8 +115,6 @@ h1 svg
 {
     width: 4.5rem;
     height: 4.5rem;
-    margin-left: 1.0rem;
-    margin-right: 1.0rem;
 }
 h1 span
 {
@@ -126,8 +127,6 @@ h1 span
     {
         max-width: 18vh;
         max-height: 18vh;
-        margin-left: 4vh;
-        margin-right: 4vh;
     }
     h1 span
     {
@@ -140,8 +139,6 @@ h1 span
     {
         max-width: 18vh;
         max-height: 18vh;
-        margin-left: 4vh;
-        margin-right: 4vh;
     }
     h1 span
     {
@@ -154,25 +151,31 @@ h1 span
     {
         max-width: 2.0rem;
         max-height: 2.0rem;
-        margin-left: 0.444rem;
-        margin-right: 0.444rem;
     }
     h1 span
     {
         font-size: 1.5rem;
     }
 }
+.section
+{
+    display: block;
+    padding-top: 0.25rem;
+    padding-right: 1rem;
+    padding-bottom: 0.25rem;
+    padding-left: 1rem;
+    max-width: 970px;
+    min-width: 65vw;
+}
 textarea
 {
     display: block;
-    margin-top: 0.5rem;
-    margin-right: 1rem;
-    margin-bottom: 0.5rem;
-    margin-left: 1rem;
     width: calc(100vw - 2rem);
+    max-width: calc(970px - 2rem);
+    min-width: calc(65vw - 2rem);
     height: 5rem;
-    max-width: 970px;
-    min-width: 65vw;
+    background: #FFFFFF22;
+    color: #FFFFFF;
 }
  DUMMY { color: initial; }
 </style>
@@ -186,6 +189,7 @@ textarea
         </div>
     </div>
 </noscript>
+<span style="display:block;text-align:center;background-color:#FF000088;padding:0.5rem;width:100%;">🚧 UNDERCONSTRUCTION</span>
 <h1><?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
 <svg role="presentation" aria-hidden="true" width="100%" height="100%" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
@@ -199,15 +203,48 @@ textarea
     </defs>
 </svg>
 <span>Thoth Tally</span></h1>
-<span style="display:block;text-align:center;background-color:#FF000088;padding:0.5rem;width:100%;">🚧 UNDERCONSTRUCTION</span>
+<div id="about-this" class="section"><span data-lang-key="about-this"><span></div>
 <div id="step1" class="section">
-<textarea id="first-text"></textarea>
-<input type="file" />
+    <div id="primary-input">
+        <textarea id="first-text" data-placeholder-lang-key="primary-input-placeholder"></textarea>
+        <input type="file" />
+    </div>
+    <div id="option">
+        <label>
+            <span>分散する数<span><span data-lang-key="lang-colon-suffix">:<span>
+            <select id="shares">
+                <option>2</option>
+                <option>3</option>
+                <option>4</option>
+                <option>5</option>
+                <option>6</option>
+                <option>7</option>
+                <option>8</option>
+                <option>9</option>
+                <option>10</option>
+            </select>
+        </label>
+        <label>
+            <span>復元に必要な数<span><span data-lang-key="lang-colon-suffix">:<span>
+            <select id="threshold">
+                <option>2</option>
+                <option>3</option>
+                <option>4</option>
+                <option>5</option>
+                <option>6</option>
+                <option>7</option>
+                <option>8</option>
+                <option>9</option>
+                <option>10</option>
+            </select>
+        </label>
+        <button>分散する</button>
+    </div>
 </div>
 <script type="text/javascript">
 const build = {
-    at: "Wed Dec 30 2026 16:49:39 GMT+0900 (日本標準時)",
-    tick: 1798616979849
+    at: "Thu Dec 31 2026 11:14:54 GMT+0900 (日本標準時)",
+    tick: 1798683294373
 };
 const evilCommonjsConfig = {
     "log": {
@@ -542,7 +579,7 @@ var _this = this;
             }
             else {
                 evil.module.readyToCapture(absolutePath);
-                content.apply(null, requires.map(function (i) { return gThis.require(i); }));
+                content.apply(null, [gThis.require, window.module.exports, requires.map(function (i) { return gThis.require(i); })]);
                 evil.module.capture(absolutePath);
             }
         }
@@ -567,26 +604,225 @@ var _this = this;
     window.module = evil.module;
 })();
 //# sourceMappingURL=evil-commonjs/index.js.map
-// import * as Locale from "./locale";
+define("@resource/config.json", [], {
+    "applicationTitle": "Thoth Tally",
+    "repositoryUrl": "https://github.com/wraith13/thoth-tally/",
+    "canonicalUrl": "https://wraith13.github.io/thoth-tally/",
+    "description": "Secret sharing and secret splitting web app that supports plain text and files",
+    "noscriptMessage": "JavaScript is disabled. Please enable JavaScript."
+}
+);
+define("@locale-master", [], function(require, exports, module) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.localeMaster = void 0;
+exports.localeMaster = {
+    "en": {
+        "lang-label": "English",
+        "lang-direction": "ltr",
+        "lang-colon-suffix": ":",
+        "description": "Secret sharing web app that supports plain text and files",
+        "Auto": "Auto",
+        "language": "Language",
+        "noscript-message": "JavaScript is disabled. Please enable JavaScript.",
+        "about-this": "This web app is a tool for securely sharing sensitive information such as passwords and keys. It performs transformations and distributions that cannot be reverted to the original information individually, and then recovers them. By sending the distributed information through separate channels, the risk of information leakage is greatly reduced.",
+        "primary-input-placeholder": "Enter the text or file you want to share or recover."
+    },
+    "ja": {
+        "lang-label": "日本語",
+        "lang-direction": "ltr",
+        "lang-colon-suffix": ":",
+        "description": "プレーンテキストとファイルに対応した秘密分散 Web アプリ",
+        "Auto": "自動",
+        "language": "言語",
+        "noscript-message": "JavaScript が無効になっています。JavaScript を有効にしてください。",
+        "about-this": "このWebアプリはパスワードや鍵情報など秘匿性の高い情報を受け渡しする時により安全に共有する為のツールで、一つ一つでは元の情報に復元できない変換・分散とその復元を行います。分散された情報を個別の経路で送信することで安全に情報を共有できます。",
+        "primary-input-placeholder": "分散あるいは復元したいテキスト・ファイルを入力してください。"
+    }
+};
+//# sourceMappingURL=locale/generated/master.js.map
+});
+define("./locale", [], function(require, exports, module) {
+"use strict";
+var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+      desc = { enumerable: true, get: function() { return m[k]; } };
+    }
+    Object.defineProperty(o, k2, desc);
+}) : (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+}));
+var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
+    Object.defineProperty(o, "default", { enumerable: true, value: v });
+}) : function(o, v) {
+    o["default"] = v;
+});
+var __importStar = (this && this.__importStar) || (function () {
+    var ownKeys = function(o) {
+        ownKeys = Object.getOwnPropertyNames || function (o) {
+            var ar = [];
+            for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) ar[ar.length] = k;
+            return ar;
+        };
+        return ownKeys(o);
+    };
+    return function (mod) {
+        if (mod && mod.__esModule) return mod;
+        var result = {};
+        if (mod != null) for (var k = ownKeys(mod), i = 0; i < k.length; i++) if (k[i] !== "default") __createBinding(result, mod, k[i]);
+        __setModuleDefault(result, mod);
+        return result;
+    };
+})();
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.update = exports.label = exports.getLocaleList = exports.resolve = exports.map = exports.getColonSuffix = exports.toRtl = exports.isLtr = exports.isRtl = exports.getDirection = exports.setLocale = exports.getLocale = exports.lookupValue = exports.master = void 0;
+const localeMaster = __importStar(require("@locale-master"));
+exports.master = localeMaster.localeMaster;
+const supportedLangs = Object.keys(exports.master);
+const getSegments = (text, separator, segments) => text.split(separator).slice(0, segments).join(separator);
+const lookupValue = (list, value) => list.includes(value) ? value : undefined;
+exports.lookupValue = lookupValue;
+const getMatchLang = (lang, canonicalLangs = supportedLangs) => { var _a; return (_a = (0, exports.lookupValue)(canonicalLangs, getSegments(lang, "-", 2))) !== null && _a !== void 0 ? _a : (0, exports.lookupValue)(canonicalLangs, getSegments(lang, "-", 1)); };
+const getDefaultLang = () => { var _a, _b; return (_b = (_a = getMatchLang(navigator.language.toLowerCase())) !== null && _a !== void 0 ? _a : navigator.languages.map(i => getMatchLang(i.toLowerCase())).filter(i => i !== undefined)[0]) !== null && _b !== void 0 ? _b : "en"; };
+let lang = getDefaultLang();
+const getLocale = () => lang;
+exports.getLocale = getLocale;
+const setLocale = (locale, urlLocale) => {
+    var _a;
+    switch (locale) {
+        case undefined:
+        case "Auto":
+            if (urlLocale) {
+                lang = (_a = getMatchLang(urlLocale)) !== null && _a !== void 0 ? _a : getDefaultLang();
+            }
+            else {
+                lang = getDefaultLang();
+            }
+            break;
+        default:
+            lang = locale;
+            break;
+    }
+};
+exports.setLocale = setLocale;
+const getDirection = (l) => exports.master[l !== null && l !== void 0 ? l : lang]["lang-direction"];
+exports.getDirection = getDirection;
+const isRtl = (l) => "rtl" === (0, exports.getDirection)(l);
+exports.isRtl = isRtl;
+const isLtr = (l) => "ltr" === (0, exports.getDirection)(l);
+exports.isLtr = isLtr;
+const toRtl = (text, f) => false === f ? text : `\u202B${text}\u202C`;
+exports.toRtl = toRtl;
+const getColonSuffix = (l) => { var _a; return ((_a = exports.master[l !== null && l !== void 0 ? l : lang]["lang-colon-suffix"]) !== null && _a !== void 0 ? _a : ":"); };
+exports.getColonSuffix = getColonSuffix;
+const map = (key, l) => "" === key ? "" : exports.master[l !== null && l !== void 0 ? l : lang][key];
+exports.map = map;
+const resolve = (table, l) => {
+    var _a, _b;
+    return "string" === typeof table || (!table) ?
+        table : (_b = table[(_a = getMatchLang(l !== null && l !== void 0 ? l : lang, Object.keys(table))) !== null && _a !== void 0 ? _a : "en"]) !== null && _b !== void 0 ? _b : table["en"];
+};
+exports.resolve = resolve;
+const getLocaleList = () => ["Auto", ...supportedLangs];
+exports.getLocaleList = getLocaleList;
+const label = (key, modifier) => {
+    const result = { en: exports.master.en[key] };
+    for (const lang of supportedLangs) {
+        const language = exports.master[lang];
+        const value = language[key];
+        if (undefined !== value) {
+            result[lang] = modifier ? modifier(value) : value;
+        }
+    }
+    return result;
+};
+exports.label = label;
+const update = () => {
+    document.querySelectorAll("span[data-lang-key]").forEach((element) => {
+        const key = element.getAttribute("data-lang-key");
+        if (key) {
+            element.textContent = (0, exports.map)(key);
+        }
+    });
+    document.querySelectorAll("input[data-placeholder-lang-key], textarea[data-placeholder-lang-key]").forEach((element) => {
+        const key = element.getAttribute("data-placeholder-lang-key");
+        if (key) {
+            element.setAttribute("placeholder", (0, exports.map)(key));
+        }
+    });
+};
+exports.update = update;
+//# sourceMappingURL=script/locale.js.map
+});
+define("./index", [], function(require, exports, module) {
+"use strict";
+var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+      desc = { enumerable: true, get: function() { return m[k]; } };
+    }
+    Object.defineProperty(o, k2, desc);
+}) : (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+}));
+var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
+    Object.defineProperty(o, "default", { enumerable: true, value: v });
+}) : function(o, v) {
+    o["default"] = v;
+});
+var __importStar = (this && this.__importStar) || (function () {
+    var ownKeys = function(o) {
+        ownKeys = Object.getOwnPropertyNames || function (o) {
+            var ar = [];
+            for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) ar[ar.length] = k;
+            return ar;
+        };
+        return ownKeys(o);
+    };
+    return function (mod) {
+        if (mod && mod.__esModule) return mod;
+        var result = {};
+        if (mod != null) for (var k = ownKeys(mod), i = 0; i < k.length; i++) if (k[i] !== "default") __createBinding(result, mod, k[i]);
+        __setModuleDefault(result, mod);
+        return result;
+    };
+})();
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+var _a;
+Object.defineProperty(exports, "__esModule", { value: true });
+const localeMaster = __importStar(require("@locale-master"));
+const Locale = __importStar(require("./locale"));
 // import * as UI from "./ui";
 // import * as Command from "./command";
 // import * as Event from "./event";
-import config from "@resource/config.json";
+const config_json_1 = __importDefault(require("@resource/config.json"));
 console.log("🚀 Thoth Tally build script");
-const global = {
-    // Locale,
+const app = {
+    localeMaster,
+    Locale,
     // UI,
     // Command,
     // Event,
-    config,
+    config: config_json_1.default,
 };
-for (const key of Object.keys(global)) {
-    window[key] = global[key];
+window.app = {};
+for (const key of Object.keys(app)) {
+    window.app[key] = app[key];
 }
 // UI.initialize();
 // Command.initialize();
 // Event.initialize();
+Locale.setLocale("Auto", (_a = new URLSearchParams(window.location.search).get("lang")) !== null && _a !== void 0 ? _a : undefined);
+Locale.update();
 //# sourceMappingURL=script/index.js.map
+});
 if ("serviceWorker" in navigator)
 {
     window.addEventListener

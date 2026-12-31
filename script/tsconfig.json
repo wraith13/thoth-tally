@@ -2,8 +2,8 @@
     "$schema": "https://json.schemastore.org/tsconfig",
     "compilerOptions": {
         "ignoreDeprecations": "6.0",
-        // "module": "amd",
-        // "moduleResolution": "node",
+        "module": "commonjs",
+        "moduleResolution": "bundler",
         "strict": true,
         "declaration": true,
         "target": "es2015",
@@ -34,7 +34,8 @@
         "rootDir": "../",
         // "outFile": "index.js",
         "paths": {
-            "@resource/*": [ "../resource/*" ]
+            "@resource/*": [ "../resource/*" ],
+            "@locale-master": [ "../locale/generated/master" ]
         }
     },
     "files": [

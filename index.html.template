@@ -17,7 +17,7 @@ __LICENSE__-->
 <meta name="theme-color" content="__THEME_COLOR__">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="description" lang="ja" content="__DESCRIPTION__">
-<link id="manifest" rel="manifest" href="web.manifest/generated/en.json" />
+<!-- link id="manifest" rel="manifest" href="web.manifest/generated/en.json" /-->
 <meta name="apple-mobile-web-app-title" content="__APPLICATION_TITLE__">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -51,11 +51,45 @@ __STYLE__ DUMMY { color: initial; }
         </div>
     </div>
 </noscript>
-<h1>__THOTH_TALLY_ICON__<span>__APPLICATION_TITLE__</span></h1>
 <span style="display:block;text-align:center;background-color:#FF000088;padding:0.5rem;width:100%;">🚧 UNDERCONSTRUCTION</span>
+<h1>__THOTH_TALLY_ICON__<span>__APPLICATION_TITLE__</span></h1>
+<div id="about-this" class="section"><span data-lang-key="about-this"><span></div>
 <div id="step1" class="section">
-<textarea id="first-text"></textarea>
-<input type="file" />
+    <div id="primary-input">
+        <textarea id="first-text" data-placeholder-lang-key="primary-input-placeholder"></textarea>
+        <input type="file" />
+    </div>
+    <div id="option">
+        <label>
+            <span>分散する数<span><span data-lang-key="lang-colon-suffix">:<span>
+            <select id="shares">
+                <option>2</option>
+                <option>3</option>
+                <option>4</option>
+                <option>5</option>
+                <option>6</option>
+                <option>7</option>
+                <option>8</option>
+                <option>9</option>
+                <option>10</option>
+            </select>
+        </label>
+        <label>
+            <span>復元に必要な数<span><span data-lang-key="lang-colon-suffix">:<span>
+            <select id="threshold">
+                <option>2</option>
+                <option>3</option>
+                <option>4</option>
+                <option>5</option>
+                <option>6</option>
+                <option>7</option>
+                <option>8</option>
+                <option>9</option>
+                <option>10</option>
+            </select>
+        </label>
+        <button>分散する</button>
+    </div>
 </div>
 <script type="text/javascript">
 const build = {
@@ -64,7 +98,16 @@ const build = {
 };
 const evilCommonjsConfig = __EVIL_COMMONJS_CONFIG__; // "./resource/evil-commonjs.config.json"
 __EVIL_COMMONJS__
+define("@resource/config.json", [], __CONFIG__);
+define("@locale-master", [], function(require, exports, module) {
+__LOCALE_MASTER__
+});
+define("./locale", [], function(require, exports, module) {
+__LOCALE_SCRIPT__
+});
+define("./index", [], function(require, exports, module) {
 __SCRIPT__
+});
 if ("serviceWorker" in navigator)
 {
     window.addEventListener

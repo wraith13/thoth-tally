@@ -67,11 +67,28 @@
                 "__STYLE__": {
                     "path": "./index.css"
                 },
+                "__CONFIG__": {
+                    "path": "./resource/config.json"
+                },
                 "__SCRIPT__": {
                     "path": "./script/index.js",
                     "replace": {
                         "match": "sourceMappingURL=index.js.map",
                         "text": "sourceMappingURL=script/index.js.map"
+                    }
+                },
+                "__LOCALE_MASTER__": {
+                    "path": "./locale/generated/master.js",
+                    "replace": {
+                        "match": "sourceMappingURL=master.js.map",
+                        "text": "sourceMappingURL=locale/generated/master.js.map"
+                    }
+                },
+                "__LOCALE_SCRIPT__": {
+                    "path": "./script/locale.js",
+                    "replace": {
+                        "match": "sourceMappingURL=locale.js.map",
+                        "text": "sourceMappingURL=script/locale.js.map"
                     }
                 },
                 "__EVIL_COMMONJS_CONFIG__": {
