@@ -138,11 +138,12 @@ input[type="file"]
 }
 #first-file-button
 {
-    transition: opacity 1.0s ease-in-out;
+    transition: opacity 0.5s ease-in-out;
 }
 body.dirty #first-file-button
 {
     opacity: 0;
+    pointer-events: none;
 }
 #step2
 {
@@ -156,11 +157,12 @@ body.dirty #first-file-button
 #about-this
 {
     opacity: 0.8;
-    transition: opacity 1.0s ease-in-out;
+    transition: opacity 0.5s ease-in-out;
 }
 body.dirty #about-this
 {
     opacity: 0;
+    pointer-events: none;
 }
 #option
 {
@@ -177,15 +179,17 @@ body.dirty #about-this
 body:not(.dirty) #option
 {
     opacity: 0;
+    pointer-events: none;
 }
 #reset-button
 {
     position: absolute;
     left: 0.5rem;
     bottom: 0.5rem;
-    transition: opacity 1.0s ease-in-out;
+    transition: opacity 0.5s ease-in-out;
 }
 body:not(.dirty) #reset-button
 {
     opacity: 0;
+    pointer-events: none;
 }

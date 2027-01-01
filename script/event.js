@@ -33,7 +33,7 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.initialize = exports.updateFirstInput = exports.isDirty = void 0;
+exports.initialize = exports.reset = exports.resetShares = exports.getShares = exports.resetThreshold = exports.getThreshold = exports.updateFirstInput = exports.isDirty = void 0;
 const UI = __importStar(require("./ui"));
 const isDirty = () => {
     var _a;
@@ -44,6 +44,68 @@ const updateFirstInput = () => {
     document.body.classList.toggle("dirty", (0, exports.isDirty)());
 };
 exports.updateFirstInput = updateFirstInput;
+const getThreshold = () => {
+    const checkedElement = document.querySelector("input[name='threshold']:checked");
+    if (checkedElement instanceof HTMLInputElement) {
+        const value = checkedElement.value;
+        if (undefined !== value) {
+            const numberValue = Number(value);
+            if (!isNaN(numberValue)) {
+                return numberValue;
+            }
+            else {
+                console.error("🦋 FIXME: Threshold input value is not a number");
+            }
+        }
+        else {
+            console.error("🦋 FIXME: Threshold input value is undefined");
+        }
+    }
+    return undefined;
+};
+exports.getThreshold = getThreshold;
+const resetThreshold = () => {
+    const checkedElement = document.querySelector("input[name='threshold']:checked");
+    if (checkedElement instanceof HTMLInputElement) {
+        checkedElement.checked = false;
+    }
+};
+exports.resetThreshold = resetThreshold;
+const getShares = () => {
+    const checkedElement = document.querySelector("input[name='shares']:checked");
+    if (checkedElement instanceof HTMLInputElement) {
+        const value = checkedElement.value;
+        if (undefined !== value) {
+            const numberValue = Number(value);
+            if (!isNaN(numberValue)) {
+                return numberValue;
+            }
+            else {
+                console.error("🦋 FIXME: Shares input value is not a number");
+            }
+        }
+        else {
+            console.error("🦋 FIXME: Shares input value is undefined");
+        }
+    }
+    return undefined;
+};
+exports.getShares = getShares;
+const resetShares = () => {
+    const checkedElement = document.querySelector("input[name='shares']:checked");
+    if (checkedElement instanceof HTMLInputElement) {
+        checkedElement.checked = false;
+    }
+};
+exports.resetShares = resetShares;
+const reset = () => {
+    UI.firstText.value = "";
+    UI.firstFileInput.value = "";
+    (0, exports.resetThreshold)();
+    (0, exports.resetShares)();
+    (0, exports.updateFirstInput)();
+};
+exports.reset = reset;
 const initialize = () => {
     UI.firstText.addEventListener("input", exports.updateFirstInput);
     UI.firstText.addEventListener("change", exports.updateFirstInput);
@@ -56,6 +118,7 @@ const initialize = () => {
     UI.firstFileInput.addEventListener("blur", exports.updateFirstInput);
     UI.firstFileInput.addEventListener("focus", exports.updateFirstInput);
     UI.firstFileInput.addEventListener("keydown", exports.updateFirstInput);
+    UI.resetButton.addEventListener("click", exports.reset);
 };
 exports.initialize = initialize;
 //# sourceMappingURL=event.js.map

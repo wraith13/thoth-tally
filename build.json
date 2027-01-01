@@ -80,6 +80,13 @@
                         "text": "sourceMappingURL=script/index.js.map"
                     }
                 },
+                "__SECRET_SHARE_SCRIPT__": {
+                    "path": "./script/secretshare.js",
+                    "replace": {
+                        "match": "sourceMappingURL=secretshare.js.map",
+                        "text": "sourceMappingURL=script/secretshare.js.map"
+                    }
+                },
                 "__LOCALE_MASTER__": {
                     "path": "./locale/generated/master.js",
                     "replace": {

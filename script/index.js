@@ -37,18 +37,18 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 };
 var _a;
 Object.defineProperty(exports, "__esModule", { value: true });
+const SecretShare = __importStar(require("./secretshare"));
 const localeMaster = __importStar(require("@locale-master"));
 const Locale = __importStar(require("./locale"));
 const UI = __importStar(require("./ui"));
-// import * as Command from "./command";
 const Event = __importStar(require("./event"));
 const config_json_1 = __importDefault(require("@resource/config.json"));
 console.log("🚀 Thoth Tally build script");
 const app = {
+    SecretShare,
     localeMaster,
     Locale,
     UI,
-    // Command,
     Event,
     config: config_json_1.default,
 };
@@ -56,8 +56,6 @@ window.app = {};
 for (const key of Object.keys(app)) {
     window.app[key] = app[key];
 }
-UI.initialize();
-// Command.initialize();
 Event.initialize();
 Locale.setLocale("Auto", (_a = new URLSearchParams(window.location.search).get("lang")) !== null && _a !== void 0 ? _a : undefined);
 Locale.update();

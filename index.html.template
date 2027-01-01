@@ -67,7 +67,7 @@ __STYLE__ DUMMY { color: initial; }
     <div id="option">
         <label class="property radio-button-group">
             <span><span data-lang-key="Number required for restoration"></span><span data-lang-key="lang-colon-suffix">:</span></span>
-            <label><input type="radio" name="threshold" value="2" checked /><span>2</span></label>
+            <label><input type="radio" name="threshold" value="2" /><span>2</span></label>
             <label><input type="radio" name="threshold" value="3" /><span>3</span></label>
             <label><input type="radio" name="threshold" value="4" /><span>4</span></label>
             <label><input type="radio" name="threshold" value="5" /><span>5</span></label>
@@ -79,7 +79,7 @@ __STYLE__ DUMMY { color: initial; }
         </label>
         <label class="property radio-button-group">
             <span><span data-lang-key="Dispersed numbers"></span><span data-lang-key="lang-colon-suffix">:</span></span>
-            <label><input type="radio" name="shares" value="2" checked /><span>2</span></label>
+            <label><input type="radio" name="shares" value="2" /><span>2</span></label>
             <label><input type="radio" name="shares" value="3" /><span>3</span></label>
             <label><input type="radio" name="shares" value="4" /><span>4</span></label>
             <label><input type="radio" name="shares" value="5" /><span>5</span></label>
@@ -101,6 +101,9 @@ const build = {
 const evilCommonjsConfig = __EVIL_COMMONJS_CONFIG__; // "./resource/evil-commonjs.config.json"
 __EVIL_COMMONJS__
 define("@resource/config.json", [], __CONFIG__);
+define("./secretshare", [], function(require, exports, module) {
+__SECRET_SHARE_SCRIPT__
+});
 define("@locale-master", [], function(require, exports, module) {
 __LOCALE_MASTER__
 });
