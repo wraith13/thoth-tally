@@ -10,6 +10,9 @@ export declare const master: {
         "about-this": string;
         "primary-input-placeholder": string;
         "Select File": string;
+        "Number required for restoration": string;
+        "Dispersed numbers": string;
+        Distribute: string;
         Reset: string;
     };
     ja: {
@@ -23,6 +26,9 @@ export declare const master: {
         "about-this": string;
         "primary-input-placeholder": string;
         "Select File": string;
+        "Number required for restoration": string;
+        "Dispersed numbers": string;
+        Distribute: string;
         Reset: string;
     };
 };

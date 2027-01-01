@@ -2,7 +2,7 @@
 <!--
     This file is genereted by build.js. このファイルは build.js によって生成されました。
     build options: ../build.json all
-    build at: Fri Jan 01 2027 04:53:21 GMT+0900 (日本標準時)
+    build at: Fri Jan 01 2027 09:00:21 GMT+0900 (日本標準時)
     repository: https://github.com/wraith13/thoth-tally/
 -->
 <!-- license:
@@ -69,6 +69,10 @@ DEALINGS IN THE SOFTWARE.
 }
 a
 {
+    color: #FFFFFF88;
+}
+a:hover
+{
     color: #FFFFFF;
 }
 textarea
@@ -80,6 +84,7 @@ textarea
     height: 5rem;
     background: #FFFFFF22;
     color: #FFFFFF;
+    border-radius: 0.5rem;
 }
 button
 {
@@ -94,6 +99,7 @@ button.default-button
     background-color: #FFFFFFCC;
     color: #000000;
     border-color: #FFFFFFCC;
+    min-width: 12rem;
 }
 button.default-button:hover
 {
@@ -121,7 +127,7 @@ label.property
 }
 label.property.radio-button-group
 {
-    max-width: 27rem;
+    max-width: 36rem;
 }
 label.radio-button-group label
 {
@@ -144,7 +150,7 @@ label.radio-button-group label input[type="radio"]
     clip: rect(0 0 0 0);
     overflow: hidden;
 }
-label.radio-button-group span[data-lang-key="lang-colon-suffix"]
+label.radio-button-group > span
 {
     flex-grow: 100;
 }
@@ -219,6 +225,7 @@ body
     flex-direction: column;
     justify-content: start;
     align-items: center;
+    gap: 0.5rem;
 }
 h1
 {
@@ -226,9 +233,11 @@ h1
     padding: 2.5px;
     display: flex;
     flex-direction: row;
-    justify-content: center;
+    justify-content: start;
     align-items: center;
-    width: 100%;
+    max-width: 970px;
+    min-width: 65vw;
+    width: calc(100vw - 2rem);
 }
 h1 svg
 {
@@ -276,6 +285,13 @@ h1 span
         font-size: 1.5rem;
     }
 }
+#repository-link
+{
+    position: absolute;
+    top: 0.5rem;
+    top: calc(env(safe-area-inset-top) + 0.5rem);
+    right: calc(env(safe-area-inset-right) + 0.5rem);
+}
 .section
 {
     display: flex;
@@ -289,6 +305,8 @@ h1 span
     padding-left: 1rem;
     max-width: 970px;
     min-width: 65vw;
+    width: 100%;
+    position: relative;
 }
 input[type="file"]
 {
@@ -308,27 +326,58 @@ input[type="file"]
     right: 0.5rem;
     bottom: 0.5rem;
 }
+#first-file-button
+{
+    transition: opacity 1.0s ease-in-out;
+}
+body.dirty #first-file-button
+{
+    opacity: 0;
+}
+#step2
+{
+    position: relative;
+}
+#step2 > *
+{
+    position: absolute;
+    top: 0;
+}
+#about-this
+{
+    opacity: 0.8;
+    transition: opacity 1.0s ease-in-out;
+}
+body.dirty #about-this
+{
+    opacity: 0;
+}
 #option
 {
     display: flex;
     flex-direction: column;
     justify-content: start;
-    align-items: start;
+    align-items: end;
     gap: 0.5rem;
     max-width: calc(970px - 2rem);
     min-width: calc(65vw - 2rem);
+    width: calc(100vw - 2rem);
+    transition: opacity 0.5s ease-in-out;
+}
+body:not(.dirty) #option
+{
+    opacity: 0;
 }
 #reset-button
 {
     position: absolute;
     left: 0.5rem;
     bottom: 0.5rem;
+    transition: opacity 1.0s ease-in-out;
 }
-#repository-link
+body:not(.dirty) #reset-button
 {
-    position: absolute;
-    right: 0.5rem;
-    bottom: 0.5rem;
+    opacity: 0;
 }
  DUMMY { color: initial; }
 </style>
@@ -356,16 +405,19 @@ input[type="file"]
     </defs>
 </svg>
 <span>Thoth Tally</span></h1>
-<div id="about-this" class="section"><span data-lang-key="about-this"></span></div>
+<a id="repository-link" href="https://github.com/wraith13/thoth-tally/" target="_blank">Repository</a>
 <form id="step1" class="section">
     <div id="primary-input">
         <textarea id="first-text" data-placeholder-lang-key="primary-input-placeholder"></textarea>
         <button id="first-file-button" class="default-button"><span data-lang-key="Select File"></span></button>
         <input id="first-file" type="file" aria-hidden="true" tabindex="-1" multiple />
     </div>
+</form>
+<form id="step2" class="section">
+    <div id="about-this"><span data-lang-key="about-this"></span></div>
     <div id="option">
         <label class="property radio-button-group">
-            <span>復元に必要な数</span><span data-lang-key="lang-colon-suffix">:</span>
+            <span><span data-lang-key="Number required for restoration"></span><span data-lang-key="lang-colon-suffix">:</span></span>
             <label><input type="radio" name="threshold" value="2" checked /><span>2</span></label>
             <label><input type="radio" name="threshold" value="3" /><span>3</span></label>
             <label><input type="radio" name="threshold" value="4" /><span>4</span></label>
@@ -377,7 +429,7 @@ input[type="file"]
             <label><input type="radio" name="threshold" value="10" /><span>10</span></label>
         </label>
         <label class="property radio-button-group">
-            <span>分散する数</span><span data-lang-key="lang-colon-suffix">:</span>
+            <span><span data-lang-key="Dispersed numbers"></span><span data-lang-key="lang-colon-suffix">:</span></span>
             <label><input type="radio" name="shares" value="2" checked /><span>2</span></label>
             <label><input type="radio" name="shares" value="3" /><span>3</span></label>
             <label><input type="radio" name="shares" value="4" /><span>4</span></label>
@@ -388,15 +440,14 @@ input[type="file"]
             <label><input type="radio" name="shares" value="9" /><span>9</span></label>
             <label><input type="radio" name="shares" value="10" /><span>10</span></label>
         </label>
-        <button class="default-button">分散する</button>
+        <button class="default-button"><span data-lang-key="Distribute"></span></button>
     </div>
 </form>
 <button id="reset-button"><span data-lang-key="Reset"></span></button>
-<a id="repository-link" href="https://github.com/wraith13/thoth-tally/" target="_blank">Repository</a>
 <script type="text/javascript">
 const build = {
-    at: "Fri Jan 01 2027 04:53:21 GMT+0900 (日本標準時)",
-    tick: 1798746801488
+    at: "Fri Jan 01 2027 09:00:21 GMT+0900 (日本標準時)",
+    tick: 1798761621108
 };
 const evilCommonjsConfig = {
     "log": {
@@ -780,6 +831,9 @@ exports.localeMaster = {
         "about-this": "This web app is a tool for securely sharing sensitive information such as passwords and keys. It performs transformations and distributions that cannot be reverted to the original information individually, and then recovers them. By sending the distributed information through separate channels, the risk of information leakage is greatly reduced.",
         "primary-input-placeholder": "Enter the text or file you want to share or recover.",
         "Select File": "Select File",
+        "Number required for restoration": "Number required for restoration",
+        "Dispersed numbers": "Dispersed numbers",
+        "Distribute": "Distribute",
         "Reset": "Reset"
     },
     "ja": {
@@ -793,6 +847,9 @@ exports.localeMaster = {
         "about-this": "このWebアプリはパスワードや鍵情報など秘匿性の高い情報を受け渡しする時により安全に共有する為のツールで、一つ一つでは元の情報に復元できない変換・分散とその復元を行います。分散された情報を個別の経路で送信することで安全に情報を共有できます。",
         "primary-input-placeholder": "分散あるいは復元したいテキスト・ファイルを入力してください。",
         "Select File": "ファイルを選択",
+        "Number required for restoration": "復元に必要な数",
+        "Dispersed numbers": "分散する数",
+        "Distribute": "分散する",
         "Reset": "リセット"
     }
 };
@@ -933,6 +990,69 @@ const initialize = () => {
 exports.initialize = initialize;
 //# sourceMappingURL=script/ui.js.map
 });
+define("./event", [], function(require, exports, module) {
+"use strict";
+var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+      desc = { enumerable: true, get: function() { return m[k]; } };
+    }
+    Object.defineProperty(o, k2, desc);
+}) : (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+}));
+var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
+    Object.defineProperty(o, "default", { enumerable: true, value: v });
+}) : function(o, v) {
+    o["default"] = v;
+});
+var __importStar = (this && this.__importStar) || (function () {
+    var ownKeys = function(o) {
+        ownKeys = Object.getOwnPropertyNames || function (o) {
+            var ar = [];
+            for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) ar[ar.length] = k;
+            return ar;
+        };
+        return ownKeys(o);
+    };
+    return function (mod) {
+        if (mod && mod.__esModule) return mod;
+        var result = {};
+        if (mod != null) for (var k = ownKeys(mod), i = 0; i < k.length; i++) if (k[i] !== "default") __createBinding(result, mod, k[i]);
+        __setModuleDefault(result, mod);
+        return result;
+    };
+})();
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.initialize = exports.updateFirstInput = exports.isDirty = void 0;
+const UI = __importStar(require("./ui"));
+const isDirty = () => {
+    var _a;
+    return UI.firstText.value !== "" || 0 < ((_a = UI.firstFileInput.files) !== null && _a !== void 0 ? _a : []).length;
+};
+exports.isDirty = isDirty;
+const updateFirstInput = () => {
+    document.body.classList.toggle("dirty", (0, exports.isDirty)());
+};
+exports.updateFirstInput = updateFirstInput;
+const initialize = () => {
+    UI.firstText.addEventListener("input", exports.updateFirstInput);
+    UI.firstText.addEventListener("change", exports.updateFirstInput);
+    UI.firstText.addEventListener("blur", exports.updateFirstInput);
+    UI.firstText.addEventListener("focus", exports.updateFirstInput);
+    UI.firstText.addEventListener("keydown", exports.updateFirstInput);
+    UI.firstFileButton.addEventListener("click", () => UI.firstFileInput.click());
+    UI.firstFileInput.addEventListener("input", exports.updateFirstInput);
+    UI.firstFileInput.addEventListener("change", exports.updateFirstInput);
+    UI.firstFileInput.addEventListener("blur", exports.updateFirstInput);
+    UI.firstFileInput.addEventListener("focus", exports.updateFirstInput);
+    UI.firstFileInput.addEventListener("keydown", exports.updateFirstInput);
+};
+exports.initialize = initialize;
+//# sourceMappingURL=script/event.js.map
+});
 define("./index", [], function(require, exports, module) {
 "use strict";
 var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
@@ -977,7 +1097,7 @@ const localeMaster = __importStar(require("@locale-master"));
 const Locale = __importStar(require("./locale"));
 const UI = __importStar(require("./ui"));
 // import * as Command from "./command";
-// import * as Event from "./event";
+const Event = __importStar(require("./event"));
 const config_json_1 = __importDefault(require("@resource/config.json"));
 console.log("🚀 Thoth Tally build script");
 const app = {
@@ -985,7 +1105,7 @@ const app = {
     Locale,
     UI,
     // Command,
-    // Event,
+    Event,
     config: config_json_1.default,
 };
 window.app = {};
@@ -994,7 +1114,7 @@ for (const key of Object.keys(app)) {
 }
 UI.initialize();
 // Command.initialize();
-// Event.initialize();
+Event.initialize();
 Locale.setLocale("Auto", (_a = new URLSearchParams(window.location.search).get("lang")) !== null && _a !== void 0 ? _a : undefined);
 Locale.update();
 //# sourceMappingURL=script/index.js.map

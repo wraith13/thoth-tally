@@ -41,7 +41,7 @@ const localeMaster = __importStar(require("@locale-master"));
 const Locale = __importStar(require("./locale"));
 const UI = __importStar(require("./ui"));
 // import * as Command from "./command";
-// import * as Event from "./event";
+const Event = __importStar(require("./event"));
 const config_json_1 = __importDefault(require("@resource/config.json"));
 console.log("🚀 Thoth Tally build script");
 const app = {
@@ -49,7 +49,7 @@ const app = {
     Locale,
     UI,
     // Command,
-    // Event,
+    Event,
     config: config_json_1.default,
 };
 window.app = {};
@@ -58,7 +58,7 @@ for (const key of Object.keys(app)) {
 }
 UI.initialize();
 // Command.initialize();
-// Event.initialize();
+Event.initialize();
 Locale.setLocale("Auto", (_a = new URLSearchParams(window.location.search).get("lang")) !== null && _a !== void 0 ? _a : undefined);
 Locale.update();
 //# sourceMappingURL=index.js.map

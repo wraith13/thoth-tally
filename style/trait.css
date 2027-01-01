@@ -5,6 +5,10 @@
 }
 a
 {
+    color: #FFFFFF88;
+}
+a:hover
+{
     color: #FFFFFF;
 }
 textarea
@@ -16,6 +20,7 @@ textarea
     height: 5rem;
     background: #FFFFFF22;
     color: #FFFFFF;
+    border-radius: 0.5rem;
 }
 button
 {
@@ -30,6 +35,7 @@ button.default-button
     background-color: #FFFFFFCC;
     color: #000000;
     border-color: #FFFFFFCC;
+    min-width: 12rem;
 }
 button.default-button:hover
 {
@@ -57,7 +63,7 @@ label.property
 }
 label.property.radio-button-group
 {
-    max-width: 27rem;
+    max-width: 36rem;
 }
 label.radio-button-group label
 {
@@ -80,7 +86,7 @@ label.radio-button-group label input[type="radio"]
     clip: rect(0 0 0 0);
     overflow: hidden;
 }
-label.radio-button-group span[data-lang-key="lang-colon-suffix"]
+label.radio-button-group > span
 {
     flex-grow: 100;
 }

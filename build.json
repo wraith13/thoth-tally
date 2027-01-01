@@ -101,6 +101,13 @@
                         "text": "sourceMappingURL=script/ui.js.map"
                     }
                 },
+                "__EVENT_SCRIPT__": {
+                    "path": "./script/event.js",
+                    "replace": {
+                        "match": "sourceMappingURL=event.js.map",
+                        "text": "sourceMappingURL=script/event.js.map"
+                    }
+                },
                 "__EVIL_COMMONJS_CONFIG__": {
                     "path": "./resource/evil-commonjs.config.json"
                 },
