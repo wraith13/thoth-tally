@@ -4,6 +4,11 @@
     "canonicalUrl": "https://wraith13.github.io/thoth-tally/",
     "description": "Secret sharing and secret splitting web app that supports plain text and files",
     "noscriptMessage": "JavaScript is disabled. Please enable JavaScript.",
+    "hashAlgorithm": "SHA-256",
+    "checksumLength": 6,
     "paddingLength": 32,
-    "compressionFormat": "gzip"
+    "sourceDataIdLength": 4,
+    "compressionFormat": "gzip",
+    "distributedDataMaxLineLength": 80,
+    "distributedDataLineEnding": "\n"
 }
